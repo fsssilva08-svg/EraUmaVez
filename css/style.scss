@@ -1,0 +1,68 @@
+$primeiro: #171A21;
+$secundo: #1F1D1B;
+$terceiro: #06BFFF;
+
+* {
+    padding: 0; //preenchimento 0 para toda pagina 
+    margin: 0; //margem 0 para toda pagina 
+}
+body {
+    font:16px "work Sans", arial;
+    color: #fff;
+    background: $secundo;
+}
+.header{ // formatação do header
+    background: $primeiro; //cor de fundo
+    box-shadow: 0 0 10px #000; //adicionado sombra
+    width: 100%; //largura de 100%
+    position: fixed; // posição fixa
+    padding: 15px; //prencimento de 15 px
+    box-sizing: border-box; // para tirar a barra de rolagem
+
+    & &-logo { // formatação dentro header logo
+        float: left; // posição a esquerda
+        img {
+            width: 200px; // tamanho da imagem em 200 px
+        }
+
+    }
+    & &-menu { //formatação do menu dentro do header 
+        float: right; //posição a direita 
+        border: 1px solid #fff; // borda 1px cor branca
+        background: #ccc; //cor de fundo do botão menu em cinza
+        padding: 5px; // preenchimento de 5 px 
+        border-radius: 5px; // arrendodar as bordas em 5 px
+        
+        img { //formatação da img no header
+            width: 35px;
+        }
+    }
+
+    & &-nav { //formatação dentro do header e da classe nav
+        width: 100%; //tamanho do header nav 
+        display: none; // ocultado 
+        ul {
+            list-style: none; //tirar  bolinha
+            li {
+                padding: 10px; //preenchimento de 10 px
+                box-sizing: border-box; //tirar a barra de rolagem
+                border-bottom: 1px solid $terceiro;
+                a {
+                    color: $terceiro; //cor
+                    text-decoration: none; //tirar a linha do link
+                }
+            }
+        }
+    }
+
+}
+.show {
+    display: inline-block !important; //classe para que o botão apareca, se usa !important para que ele seja o mais importante
+}
+@media (min-width: 480px) and (max-width:1920px) {
+    .header {
+        & &-menu {
+            display: none !important;
+        }
+    }
+}
